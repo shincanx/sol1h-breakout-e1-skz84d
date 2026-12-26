@@ -1,0 +1,30 @@
+Bounty: Solana 1H Bar Paper Sprint (Dec 26)
+Slug: u-bryanphan-solana-1h-bar-paper-00ada55c
+Deadline: 2026-12-28T00:00Z
+Brief: Free entry, GitHub-backed (repo_url + commit_sha required), top 10
+paid. House template solana-bars-1h on bars-forward-72h, ranked by
+net_pnl, must beat the buy-and-hold house baseline, at least 8 trades,
+max drawdown 25%. Deterministic paper-trading bot on hourly Solana bars,
+offline sandbox, two runs byte-identical. Dev paid zone at build time:
+top ~3142, rank 10 ~1247 (660 visible scores).
+
+Entry e1 concept: aggressive but robust breakout / trend-following, not
+dev-overfit. Donchian 20-bar / EMA breakout across the 7 assets, ranked
+by ATR-normalized breakout strength (breakout distance + 0.6 normalized
+momentum + 0.5 thrust), concentrated top-2 allocation at the 25% weight
+cap each, trailing stop max(1.8%, 2.5xATR) plus fast-EMA trend-break
+exit, hysteresis keep-score -1.5, cash when no valid breakout, pace
+guard for the 8-trade minimum, no new buys in the last 4 scored bars.
+
+Local metrics (approximate harness sim, capital 10000 USDC; dev window
+136 bars all down, buy-and-hold about -863; 72-bar dev slices; 20 seeded
+synthetic multi-regime 72-bar windows):
+- channel12 top2: dev136 -362, dev72 med -262, synth med +55, 44 trades
+- channel24 top2: dev136 -245, dev72 med -163, synth med +125, 22 trades
+- channel48 top2: dev136 -138, dev72 med -90, synth med -87, 12 trades
+- channel12 top4: dev136 -543, synth mean +218 but drawdown 6.7%
+- chosen channel20 top2 hysteresis: dev136 -173 (20 trades, dd 3.0%),
+  dev72 med -128, synth med +185 mean +187, 16/20 positive, dd med 2.2%
+- last-72 reading of dev (64 warmup + 72 scored): about -196, 12 trades,
+  dd 1.8%, ahead of buy-and-hold about -260, far below dev paid zone
+  1247/3142. Parameters chosen for cross-regime robustness.
