@@ -239,7 +239,7 @@ class BreakoutBot:
             # Pace guard, entry side: if breakouts never fired and fills
             # lag the 8-trade minimum, take the best-scoring name at half
             # weight -- conviction is lower, so size is too.
-            if not buys and elapsed >= 40 and self.fills < 4:
+            if not buys and elapsed >= 40 and self.fills < 4 and elapsed % 6 == 4:
                 for sym, f, _valid in rows:
                     if sym in self.positions:
                         continue
